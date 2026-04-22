@@ -1,70 +1,235 @@
-# Getting Started with Create React App
+# 📘 React Frontend (Project Management UI)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 🚀 Overview
 
-## Available Scripts
+This is the **frontend** of the Project Management App built using:
 
-In the project directory, you can run:
+* React (Hooks)
+* Axios
+* React Router
 
-### `npm start`
+It supports:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* Login & Signup
+* JWT Authentication
+* Protected routes
+* Project CRUD (Create, Read, Update, Delete)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 📁 Folder Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+src/
+ ├── api/
+ │    ├── axios.js
+ │    └── projectApi.js
+ ├── components/
+ │    ├── ProjectForm.jsx
+ │    └── ProjectTable.jsx
+ ├── pages/
+ │    ├── Login.jsx
+ │    ├── Signup.jsx
+ │    └── ProjectPage.jsx
+ ├── hooks/
+ │    └── useAuth.js
+ ├── App.js
+```
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## ⚙️ Installation
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npx create-react-app project-frontend
+cd project-frontend
+npm install axios react-router-dom
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## ▶️ Run App
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Frontend runs on:
+👉 `http://localhost:3001`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🔐 Authentication Flow
 
-## Learn More
+1. User logs in
+2. Backend returns JWT token
+3. Token stored in `localStorage`
+4. Axios interceptor attaches token to every request
+5. Protected routes check token before access
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🔗 API Endpoints Used
 
-### Code Splitting
+| Method | Endpoint              |
+| ------ | --------------------- |
+| POST   | `/auth/signup`        |
+| POST   | `/auth/login`         |
+| GET    | `/project/list`       |
+| POST   | `/project/create`     |
+| PATCH  | `/project/update/:id` |
+| DELETE | `/project/delete/:id` |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## 🔒 Route Protection
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+* `/project` is protected
+* If no token → redirect to `/login`
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## ⚡ Key Features
 
-### Advanced Configuration
+* Axios interceptor for JWT
+* PrivateRoute for security
+* Reusable form & table components
+* Clean modular structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## 🚀 Future Improvements
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+* UI Framework (Tailwind / Material UI)
+* Pagination & search
+* Toast notifications
+* Global auth context
+* Dashboard layout
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+# 📘 NestJS Backend (API + Auth)
+
+## 🚀 Overview
+
+This is the **backend API** built using:
+
+* NestJS
+* TypeORM
+* JWT Authentication
+
+It provides:
+
+* Auth (Signup/Login)
+* Project CRUD APIs
+* Secure endpoints using JWT
+
+---
+
+## 📁 Folder Structure
+
+```
+src/
+ ├── auth/
+ ├── user/
+ ├── project/
+ ├── common/
+ ├── app.module.ts
+```
+
+---
+
+## ⚙️ Installation
+
+```bash
+npm install
+```
+
+---
+
+## 🔐 Environment Variables
+
+Create `.env` file:
+
+```
+PORT=3000
+JWT_SECRET=yourSecretKey
+```
+
+---
+
+## ▶️ Run Server
+
+```bash
+npm run start:dev
+```
+
+Backend runs on:
+👉 `http://localhost:3000`
+
+---
+
+## 🔐 Authentication APIs
+
+| Method | Endpoint       |
+| ------ | -------------- |
+| POST   | `/auth/signup` |
+| POST   | `/auth/login`  |
+
+---
+
+## 📁 Project APIs (Protected)
+
+| Method | Endpoint              |
+| ------ | --------------------- |
+| GET    | `/project/list`       |
+| POST   | `/project/create`     |
+| PATCH  | `/project/update/:id` |
+| DELETE | `/project/delete/:id` |
+
+---
+
+## 🔒 Security
+
+* JWT-based authentication
+* `AuthGuard('jwt')` used on project routes
+* Password hashed using bcrypt
+
+---
+
+## ⚙️ Tech Stack
+
+* NestJS
+* TypeORM
+* JWT
+* bcrypt
+
+---
+
+## ⚡ Key Features
+
+* Clean layered architecture (Controller → Service → Repository)
+* DTO validation
+* Type-safe queries
+* Pagination support (optional)
+
+---
+
+## 🚀 Future Improvements
+
+* Refresh tokens
+* Role-based access (Admin/User)
+* Swagger API docs
+* Logging & monitoring
+
+---
+
+# 🎯 Summary
+
+✔ Full-stack app with Auth + CRUD
+✔ Secure JWT-based communication
+✔ Clean, scalable architecture
+
+---
